@@ -51,9 +51,10 @@ function buildPrCommentBody(scores, plan, repoSlug) {
         '### Top Findings',
         '',
         ...topItems.map((item) => {
-          const id = String(item.check_id || item.check || item.id || '').trim();
+          const rawId = String(item.check_id || item.check || item.id || '').trim();
+          const id = rawId.toUpperCase();
           const title = String(item.title || item.name || item.summary || item.message || 'Check needs attention').trim();
-          const link = /^[A-Za-z]{1,2}\d+$/.test(id) ? `[**${id}**](${SITE_ORIGIN}/checks/${id}/)` : `**${id || 'Check'}**`;
+          const link = /^[A-Z]{1,2}\d+$/.test(id) ? `[**${id}**](${SITE_ORIGIN}/checks/${id}/)` : `**${rawId || 'Check'}**`;
           return `- ${link}: ${title}`;
         }),
       ].join('\n')

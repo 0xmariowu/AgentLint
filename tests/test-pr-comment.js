@@ -41,7 +41,7 @@ async function main() {
       },
       {
         items: [
-          { check_id: 'I7', title: 'Entry file exceeds 40,000-char truncation budget' },
+          { check_id: 'i7', title: 'Entry file exceeds 40,000-char truncation budget' },
           { check_id: 'S2', title: 'Pin GitHub Actions to full commit SHAs' },
         ],
       },
