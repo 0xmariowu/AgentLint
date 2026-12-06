@@ -12,7 +12,7 @@
 [![npm](https://img.shields.io/npm/v/agentlint-ai)](https://www.npmjs.com/package/agentlint-ai)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-cc785c)](https://claude.com/download)
 
-<p><a href="https://www.agentlint.app/zh"><strong>🌐 中文站</strong></a> · <a href="https://www.agentlint.app/zh/blog">博客</a> · <a href="#安装">安装</a> · <a href="#效果展示">效果展示</a> · <a href="#harness-问题">Harness 101</a> · <a href="#检查项目">检查项目</a> · <a href="#数据来源">数据来源</a> · <a href="#faq">FAQ</a></p>
+<p><a href="https://www.agentlint.app/zh/"><strong>🌐 中文站</strong></a> · <a href="https://www.agentlint.app/zh/check/"><strong>免费在线体检</strong></a> · <a href="https://www.agentlint.app/zh/convert/">格式互转</a> · <a href="https://www.agentlint.app/zh/generate/">一键生成</a> · <a href="https://www.agentlint.app/zh/checks/">58 项规则</a> · <a href="https://www.agentlint.app/zh/repos/">仓库榜单</a> · <a href="https://www.agentlint.app/zh/research/4533-repos/">4,533 仓库研究</a></p>
 
 </div>
 
@@ -24,7 +24,9 @@
 >
 > AgentLint 用 **51 个确定性的核心检查（6 个核心维度）**，再加上 **7 个可选扩展检查**（Deep + Session，靠 AI 子 agent 和 Claude Code 本地日志跑），一共 58 项检查，全部有数据支撑、零主观意见。
 
-> 📚 **完整文档、20+ 篇长文、以及 check 目录都在 [agentlint.app/zh](https://www.agentlint.app/zh)。** 推荐阅读：[写好 CLAUDE.md](https://www.agentlint.app/zh/blog/writing-a-good-claude-md) · [33 项 check 目录](https://www.agentlint.app/zh/blog/the-33-checks-every-claude-md-should-pass) · [AGENTS.md vs CLAUDE.md](https://www.agentlint.app/zh/blog/agents-md-vs-claude-md) · [English blog](https://www.agentlint.app/blog).
+> 🌐 **免安装直接用 [agentlint.app/zh/](https://www.agentlint.app/zh/)：** [免费网页在线体检](https://www.agentlint.app/zh/check/) · [CLAUDE.md ↔ AGENTS.md ↔ `.cursorrules` 互转器](https://www.agentlint.app/zh/convert/) · [规则一键生成器](https://www.agentlint.app/zh/generate/) · [58 项规则百科](https://www.agentlint.app/zh/checks/) · [4,533 开源仓库实证报告](https://www.agentlint.app/zh/research/4533-repos/) · [English Site](https://www.agentlint.app/).
+>
+> ⚡ **快捷体检技巧：** 把任意 GitHub 公开仓库网址里的 `github.com` 换成 `www.agentlint.app`（例如 [`www.agentlint.app/openai/codex`](https://www.agentlint.app/openai/codex)）即可免登录秒出评分报告与动态 README 徽章。
 
 ## 安装
 

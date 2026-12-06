@@ -12,7 +12,7 @@
 [![npm](https://img.shields.io/npm/v/agentlint-ai)](https://www.npmjs.com/package/agentlint-ai)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-cc785c)](https://claude.com/download)
 
-<p><a href="https://www.agentlint.app"><strong>🌐 Site</strong></a> · <a href="https://www.agentlint.app/blog">Blog</a> · <a href="#install">Install</a> · <a href="#what-you-get">Demo</a> · <a href="#the-harness-problem">Harness 101</a> · <a href="#what-it-checks">Checks</a> · <a href="#evidence">Evidence</a> · <a href="#faq">FAQ</a> · <a href="README_CN.md">中文</a></p>
+<p><a href="https://www.agentlint.app/"><strong>🌐 Site</strong></a> · <a href="https://www.agentlint.app/check/"><strong>Online Linter</strong></a> · <a href="https://www.agentlint.app/convert/">Config Converter</a> · <a href="https://www.agentlint.app/generate/">Generator</a> · <a href="https://www.agentlint.app/checks/">58 Checks</a> · <a href="https://www.agentlint.app/repos/">Leaderboard</a> · <a href="https://www.agentlint.app/research/4533-repos/">4,533-Repo Study</a> · <a href="README_CN.md">中文</a></p>
 
 </div>
 
@@ -24,7 +24,9 @@
 >
 > AgentLint scores your harness across **51 deterministic checks on 6 core dimensions**, plus **7 opt-in extended checks** (Deep + Session) that use AI sub-agents and local Claude Code session logs when available. Evidence-backed. Zero opinions.
 
-> 📚 **Full docs, 20+ long-form guides, and the complete check catalog live at [agentlint.app](https://www.agentlint.app/).** Highlights: [Writing a Good CLAUDE.md](https://www.agentlint.app/blog/writing-a-good-claude-md) · [The 33-Check Catalog](https://www.agentlint.app/blog/the-33-checks-every-claude-md-should-pass) · [AGENTS.md vs CLAUDE.md](https://www.agentlint.app/blog/agents-md-vs-claude-md) · [中文博客](https://www.agentlint.app/zh/blog).
+> 🌐 **Try it with zero install at [agentlint.app](https://www.agentlint.app/):** [Free Online Linter](https://www.agentlint.app/check/) · [CLAUDE.md ↔ AGENTS.md ↔ `.cursorrules` Converter](https://www.agentlint.app/convert/) · [CLAUDE.md Generator](https://www.agentlint.app/generate/) · [All 58 Checks](https://www.agentlint.app/checks/) · [4,533-Repo Study](https://www.agentlint.app/research/4533-repos/) · [Top OSS Leaderboard](https://www.agentlint.app/repos/) · [中文站](https://www.agentlint.app/zh/).
+>
+> ⚡ **URL shortcut:** Replace `github.com` with `www.agentlint.app` on any public repo (e.g. [`www.agentlint.app/openai/codex`](https://www.agentlint.app/openai/codex)) for an instant live browser audit and dynamic README badge (`https://agentlint-badge.autosearch-dev.workers.dev/badge/<owner>/<repo>.svg`).
 
 ## Install
 
