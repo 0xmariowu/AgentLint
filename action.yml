@@ -163,7 +163,7 @@ runs:
         category: agent-lint
 
     - name: Post PR comment
-      if: ${{ inputs.pr-comment == 'true' && github.event_name == 'pull_request' && always() }}
+      if: ${{ inputs.pr-comment == 'true' && github.event_name == 'pull_request' && steps.score.outcome == 'success' }}
       shell: bash
       env:
         AL_ACTION_PATH: ${{ github.action_path }}

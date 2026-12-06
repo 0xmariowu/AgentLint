@@ -98,7 +98,38 @@ async function main() {
     assert.strictEqual(res.reason, 'list-http-403');
   });
 
-  console.log(`${passed}/4 tests passed`);
+  await test('postOrUpdatePrComment paginates past 100 comments and ignores quoted markers', async () => {
+    const calls = [];
+    const page1 = Array.from({ length: 100 }, (_, i) => ({
+      id: i + 1,
+      body: i === 5 ? `Discussing ${MARKER} inside a quote` : `comment ${i}`,
+    }));
+    const page2 = [{ id: 105, body: `${MARKER}\nexisting bot comment` }];
+    const mockFetch = async (url, opts) => {
+      calls.push({ url, method: opts.method });
+      const pageParam = new URL(url).searchParams.get('page');
+      if (opts.method === 'GET' && pageParam === '1') {
+        return { ok: true, status: 200, json: async () => page1 };
+      }
+      if (opts.method === 'GET' && pageParam === '2') {
+        return { ok: true, status: 200, json: async () => page2 };
+      }
+      return { ok: true, status: 200, json: async () => ({ id: 105 }) };
+    };
+    const res = await postOrUpdatePrComment({
+      token: 'dummy-test-token',
+      repo: '0xmariowu/AgentLint',
+      prNumber: 42,
+      body: `${MARKER}\nupdated`,
+      fetchImpl: mockFetch,
+    });
+    assert.strictEqual(res.status, 'updated');
+    assert.strictEqual(calls.length, 3);
+    assert.strictEqual(calls[2].method, 'PATCH');
+    assert(calls[2].url.endsWith('/issues/comments/105'));
+  });
+
+  console.log(`${passed}/5 tests passed`);
 }
 
 main().catch((err) => {

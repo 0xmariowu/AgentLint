@@ -103,15 +103,18 @@ async function postOrUpdatePrComment({ token, repo, prNumber, body, apiBase = 'h
     'User-Agent': 'AgentLint-Action',
   };
 
-  const listUrl = `${apiBase}/repos/${repo}/issues/${prNumber}/comments?per_page=100`;
-  const listRes = await fetchImpl(listUrl, { method: 'GET', headers });
-  if (!listRes.ok) {
-    return { status: 'skipped', reason: `list-http-${listRes.status}` };
+  let existing = null;
+  for (let page = 1; page <= 10; page += 1) {
+    const listUrl = `${apiBase}/repos/${repo}/issues/${prNumber}/comments?per_page=100&page=${page}`;
+    const listRes = await fetchImpl(listUrl, { method: 'GET', headers });
+    if (!listRes.ok) {
+      return { status: 'skipped', reason: `list-http-${listRes.status}` };
+    }
+    const comments = await listRes.json();
+    if (!Array.isArray(comments) || comments.length === 0) break;
+    existing = comments.find((c) => typeof c?.body === 'string' && c.body.trimStart().startsWith(MARKER)) || null;
+    if (existing || comments.length < 100) break;
   }
-  const comments = await listRes.json();
-  const existing = Array.isArray(comments)
-    ? comments.find((c) => typeof c?.body === 'string' && c.body.includes(MARKER))
-    : null;
 
   const targetUrl = existing
     ? `${apiBase}/repos/${repo}/issues/comments/${existing.id}`
