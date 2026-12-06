@@ -25,6 +25,14 @@ inputs:
     description: 'Upload SARIF to GitHub Code Scanning. Requires the calling workflow to declare `permissions: security-events: write` and (for private repos) a GHAS license. Default: false.'
     required: false
     default: 'false'
+  pr-comment:
+    description: 'Post or update a single AgentLint score summary comment on pull_request events (requires `permissions: pull-requests: write`; fails open if read-only). Default: true.'
+    required: false
+    default: 'true'
+  github-token:
+    description: 'GitHub token used to post or update the PR comment when pr-comment is true.'
+    required: false
+    default: ${{ github.token }}
 
 outputs:
   score:
@@ -153,6 +161,17 @@ runs:
       with:
         sarif_file: ${{ runner.temp }}/agent-lint.sarif
         category: agent-lint
+
+    - name: Post PR comment
+      if: ${{ inputs.pr-comment == 'true' && github.event_name == 'pull_request' && always() }}
+      shell: bash
+      env:
+        AL_ACTION_PATH: ${{ github.action_path }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: |
+        node "${AL_ACTION_PATH}/scripts/post-pr-comment.js" \
+          "${RUNNER_TEMP}/al-scores.json" \
+          "${RUNNER_TEMP}/al-plan.json"
 
     - name: Threshold check
       shell: bash

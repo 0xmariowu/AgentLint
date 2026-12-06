@@ -2,7 +2,7 @@
 
 **Your AI agent is only as good as your repo.** AgentLint finds what's broken — file structure, instruction quality, build setup, session continuity, security posture — and fixes it. 51 deterministic core checks (6 dimensions) + 7 opt-in AI-native analyzers, every one backed by data. Works across Claude Code, Codex, Cursor, Copilot, Gemini CLI, Windsurf, and Cline.
 
-> We analyzed 265 versions of Anthropic's Claude Code system prompt, documented the hard limits, audited thousands of real repos, and reviewed the academic research. The result: a single command that tells you exactly what your AI agent is struggling with and why.
+> We analyzed 265 versions of Anthropic's Claude Code system prompt, documented the hard limits, audited 4,533 real open-source repos, and reviewed the academic research. The result: a single command — plus free browser tools at [agentlint.app/check/](https://www.agentlint.app/check/), [Config Converter](https://www.agentlint.app/convert/), [CLAUDE.md Generator](https://www.agentlint.app/generate/), and [4,533-Repo Study](https://www.agentlint.app/research/4533-repos/) — that tells you exactly what your AI agent is struggling with and why.
 
 ## Install
 
