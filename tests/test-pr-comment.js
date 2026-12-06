@@ -49,13 +49,18 @@ async function main() {
     );
     assert(body.startsWith(MARKER));
     assert(body.includes('84/100 (B)'));
-    assert(body.includes('https://agentlint-badge.autosearch-dev.workers.dev/badge/0xmariowu/AgentLint.svg'));
-    assert(body.includes('https://www.agentlint.app/0xmariowu/AgentLint'));
-    assert(body.includes('https://www.agentlint.app/checks/I7/'));
-    assert(body.includes('https://www.agentlint.app/checks/S2/'));
-    assert(body.includes('https://www.agentlint.app/check/'));
-    assert(body.includes('https://www.agentlint.app/convert/'));
-    assert(body.includes('https://www.agentlint.app/generate/'));
+    const extractedUrls = new Set();
+    for (const match of body.matchAll(/\((https:\/\/[^\s)]+)\)/g)) {
+      const parsed = new URL(match[1]);
+      extractedUrls.add(`${parsed.origin}${parsed.pathname}`);
+    }
+    assert(extractedUrls.has('https://agentlint-badge.autosearch-dev.workers.dev/badge/0xmariowu/AgentLint.svg'));
+    assert(extractedUrls.has('https://www.agentlint.app/0xmariowu/AgentLint'));
+    assert(extractedUrls.has('https://www.agentlint.app/checks/I7/'));
+    assert(extractedUrls.has('https://www.agentlint.app/checks/S2/'));
+    assert(extractedUrls.has('https://www.agentlint.app/check/'));
+    assert(extractedUrls.has('https://www.agentlint.app/convert/'));
+    assert(extractedUrls.has('https://www.agentlint.app/generate/'));
   });
 
   await test('postOrUpdatePrComment updates existing marker comment via PATCH', async () => {
