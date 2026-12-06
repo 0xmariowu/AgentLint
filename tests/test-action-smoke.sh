@@ -93,7 +93,7 @@ test_action_description_reflects_core_extended() {
 }
 
 test_action_declares_inputs() {
-  for field in "project-dir" "fail-below" "format" "output-dir"; do
+  for field in "project-dir" "fail-below" "format" "output-dir" "pr-comment"; do
     if ! grep -qE "^\s+${field}:" "${ACTION_FILE}"; then
       TEST_ERROR="action.yml missing input: ${field}"
       return 1
